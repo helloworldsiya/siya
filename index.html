@@ -177,6 +177,38 @@ a:focus-visible{
 .data tr:last-child td{ border-bottom:none; }
 .score-5{ color:var(--verdigris); }
 
+/* Featured research card — the one visually elevated block on the page */
+.feature{
+  border:1px solid var(--rule);
+  border-left:3px solid var(--brass);
+  background:var(--paper-warm);
+  padding:clamp(1.5rem,3.5vw,2.5rem);
+  max-width:var(--measure);
+  margin-bottom:2.75rem;
+}
+.feature .status{
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  font-size:.68rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--brass); margin:0 0 1rem;
+}
+.feature h3{
+  font-family:"Newsreader", Georgia, serif;
+  font-weight:400; font-style:italic;
+  font-size:clamp(1.25rem,1rem+1vw,1.65rem);
+  line-height:1.25; margin:0 0 1.25rem; color:var(--ink);
+  max-width:26ch;
+}
+.feature p{ color:var(--ink-soft); margin:0 0 1rem; }
+.feature p:last-child{ margin-bottom:0; }
+.feature strong{ color:var(--ink); font-weight:600; }
+.feature dl{ margin:1.5rem 0 0; }
+.feature dt{
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink); margin:1.25rem 0 .4rem; font-weight:500;
+}
+.feature dd{ margin:0; color:var(--ink-soft); }
+
 .two-col{ display:grid; gap:clamp(1.5rem,4vw,3rem); grid-template-columns:1fr; }
 @media (min-width:820px){ .two-col{ grid-template-columns:1fr 1fr; } }
 
@@ -219,8 +251,8 @@ a:focus-visible{
   <div class="wrap">
     <span class="mast-name">Siyanshi Aggarwal</span>
     <nav class="mast-nav" aria-label="Sections">
-      <a href="#chabot">Chabot</a>
       <a href="#research">Research</a>
+      <a href="#chabot">Chabot</a>
       <a href="#leadership">Leadership</a>
       <a href="#writing">Writing</a>
       <a href="#academics">Academics</a>
@@ -235,52 +267,22 @@ a:focus-visible{
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">Pleasanton, California &middot; Class of 2027</p>
-      <h1>On weekends I stand on a museum floor and explain the universe to <em>whoever walks up.</em></h1>
+      <h1>I want to know what the universe is made of &mdash; and what kind of mind <em>manages to figure that out.</em></h1>
       <p class="hero-lede">
-        I'm Siya. I started as a Galaxy Explorer volunteer at <strong>Chabot Space &amp; Science Center</strong>
-        in Oakland and I'm now a paid intern there, training new volunteers and building an exhibit of my own.
-        I study astrophysics and psychology — the physics of what's out there, and the strange machinery
-        that lets a person understand any of it.
+        I'm Siya, a senior at Foothill High School. Astrophysics and psychology are the two subjects I keep
+        circling back to, and somewhere along the way I stopped treating them as separate questions —
+        dark matter and human cognition are both problems about the limits of what we can observe.
+        Right now I'm writing a paper on <strong>how supermassive black holes form</strong>, one of the
+        larger open questions in astrophysics. I also co-founded my school's aerospace club, write about
+        physics and the mind on <strong>Substack</strong>, and work as an intern at
+        <strong>Chabot Space &amp; Science Center</strong> in Oakland. What connects all of it is a habit
+        more than a plan: when I don't understand something, I stay with it until I do — and then I want
+        to hand it to someone else.
       </p>
       <ul class="pills">
-        <li><a href="https://substack.com/@astrosiya" target="_blank" rel="noopener">Read my writing on Substack &rarr;</a></li>
+        <li><a href="https://substack.com/home/post/p-200674981" target="_blank" rel="noopener">Read my writing on Substack &rarr;</a></li>
         <li><a href="mailto:aggrsiya8@gmail.com">aggrsiya8@gmail.com</a></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- ============ CHABOT ============ -->
-  <section class="panel reveal" id="chabot">
-    <div class="wrap">
-      <div class="panel-head">
-        <span class="panel-label">Where most of my time goes</span>
-        <h2>Chabot Space &amp; Science Center</h2>
-      </div>
-
-      <div class="entry">
-        <h3>Oakland Space Academy Intern &mdash; paid</h3>
-        <p class="meta">May 2026 &rarr; present</p>
-        <p>
-          I manage the museum floor: repairing exhibits, bringing new volunteers into the Galaxy Explorer
-          program, and training them to talk with visitors. I attend staff science trainings so I can explain
-          demonstrations more accurately. <strong>I'm currently designing and building my own exhibit</strong>,
-          which will go on the floor later this year.
-        </p>
-      </div>
-
-      <div class="entry">
-        <h3>Galaxy Explorer Volunteer</h3>
-        <p class="meta">June 2025 &rarr; May 2026</p>
-        <p>
-          Two years of weekends helping visitors through hands-on science exhibits and running live
-          demonstrations for audiences of every age. I learned that the hardest part of science isn't
-          the physics — it's finding the sentence that makes a stranger care.
-        </p>
-        <p>
-          I also took the initiative to build a <strong>research poster on dark matter</strong>, working with
-          other volunteers to combine what each of us knew into one analysis.
-        </p>
-      </div>
     </div>
   </section>
 
@@ -288,8 +290,33 @@ a:focus-visible{
   <section class="panel reveal" id="research">
     <div class="wrap">
       <div class="panel-head">
-        <span class="panel-label">Going further than class goes</span>
-        <h2>Research &amp; academic enrichment</h2>
+        <span class="panel-label">The question I'm working on now</span>
+        <h2>Research</h2>
+      </div>
+
+      <div class="feature">
+        <p class="status">In progress &middot; 2026</p>
+        <h3>Which theory best explains the formation of supermassive black holes?</h3>
+        <p>
+          Supermassive black holes anchor the centers of galaxies, holding masses millions to billions of
+          times that of the Sun. We know they are there. <strong>We still don't agree on how they got
+          there.</strong>
+        </p>
+        <p>
+          Several formation theories compete and none has clearly won, partly because the evidence is
+          thin by nature — the first direct image of a black hole was captured only in 2019. My paper
+          compares those theories against what we can actually observe.
+        </p>
+      </div>
+
+      <div class="entry">
+        <h3>Dark matter research poster</h3>
+        <p class="meta">Chabot Space &amp; Science Center &middot; self-initiated</p>
+        <p>
+          I proposed and led a poster on dark matter, working with other volunteers to combine what each
+          of us knew separately into a single analysis. Nobody assigned it — I wanted to understand the
+          evidence for something that has never been directly observed.
+        </p>
       </div>
 
       <div class="entry">
@@ -302,12 +329,6 @@ a:focus-visible{
       </div>
 
       <div class="entry">
-        <h3>Solomon Research Scholar Program</h3>
-        <p class="meta">2026 &middot; independent research</p>
-        <p>Mentored research in astrophysics.</p>
-      </div>
-
-      <div class="entry">
         <h3>Splash Program &mdash; Stanford University</h3>
         <p class="meta">May 2025</p>
         <p>Lectures across physics, astronomy, and adjacent fields.</p>
@@ -317,6 +338,46 @@ a:focus-visible{
         <h3>Astronomy: Exploring Time and Space &mdash; University of Arizona</h3>
         <p class="meta">Online coursework</p>
         <p>Foundational astronomy, from stellar evolution through cosmology.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ CHABOT ============ -->
+  <section class="panel reveal" id="chabot">
+    <div class="wrap">
+      <div class="panel-head">
+        <span class="panel-label">From volunteer to intern</span>
+        <h2>Chabot Space &amp; Science Center</h2>
+        <p style="max-width:var(--measure);color:var(--ink-soft);margin:1rem 0 0;">
+          An observatory, planetarium, and science center in the Oakland hills. I started there in
+          June 2025 and I've been going back every week since.
+        </p>
+      </div>
+
+      <div class="entry">
+        <h3>Oakland Space Academy Intern</h3>
+        <p class="meta">May 2026 &rarr; present</p>
+        <p>
+          I work across the exhibit halls: repairing displays, bringing new volunteers into the Galaxy
+          Explorer program, and training them to talk with visitors. I attend staff science trainings so I
+          can explain the demonstrations more accurately. <strong>I'm currently designing and building my
+          own exhibit</strong>, which goes on display later this year.
+        </p>
+      </div>
+
+      <div class="entry">
+        <h3>Galaxy Explorer Volunteer</h3>
+        <p class="meta">June 2025 &rarr; May 2026</p>
+        <p>
+          A year of weekends guiding visitors through hands-on exhibits and running live demonstrations
+          for audiences of every age. It taught me something I hadn't expected: the hardest part of
+          science isn't the physics — it's finding the sentence that makes a stranger care.
+        </p>
+        <p>
+          I also took the initiative to build a <strong>research poster on dark matter</strong>, working with
+          other volunteers to combine what each of us knew into one analysis.
+        </p>
       </div>
     </div>
   </section>
@@ -386,7 +447,7 @@ a:focus-visible{
         <h2>Independent science writing</h2>
       </div>
       <div class="entry">
-        <h3>Substack &mdash; <a href="https://substack.com/@astrosiya" target="_blank" rel="noopener">@astrosiya</a></h3>
+        <h3>Substack</h3>
         <p class="meta">June 2025 &rarr; present</p>
         <p>
           I write about astrophysics, cosmology, particle physics, and psychology — usually about the places
@@ -394,7 +455,7 @@ a:focus-visible{
           Others are about why human minds are built the way they are, and what that does to the science we
           manage to produce.
         </p>
-        <p><a href="https://substack.com/@astrosiya" target="_blank" rel="noopener">Read the archive &rarr;</a></p>
+        <p><a href="https://substack.com/home/post/p-200674981" target="_blank" rel="noopener">Read a recent post &rarr;</a></p>
       </div>
     </div>
   </section>
@@ -469,8 +530,8 @@ a:focus-visible{
   <section class="panel reveal" id="beyond">
     <div class="wrap">
       <div class="panel-head">
-        <span class="panel-label">The rest of it</span>
-        <h2>Away from the telescope</h2>
+        <span class="panel-label">Also true</span>
+        <h2>Piano, yarn, and badminton</h2>
       </div>
 
       <div class="entry">
@@ -506,7 +567,7 @@ a:focus-visible{
 <footer class="foot">
   <div class="wrap">
     <p>Siyanshi (Siya) Aggarwal &middot; Foothill High School &middot; Class of 2027</p>
-    <p><a href="mailto:aggrsiya8@gmail.com">aggrsiya8@gmail.com</a> &nbsp;&middot;&nbsp; <a href="https://substack.com/@astrosiya" target="_blank" rel="noopener">substack.com/@astrosiya</a></p>
+    <p><a href="mailto:aggrsiya8@gmail.com">aggrsiya8@gmail.com</a> &nbsp;&middot;&nbsp; <a href="https://substack.com/home/post/p-200674981" target="_blank" rel="noopener">Read on Substack</a></p>
   </div>
 </footer>
 
