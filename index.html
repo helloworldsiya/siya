@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siyanshi Aggarwal — Astrophysics &amp; Psychology</title>
+<meta name="description" content="Siyanshi (Siya) Aggarwal — Oakland Space Academy intern at Chabot Space &amp; Science Center, science writer, and student of astrophysics and psychology.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Karla:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   PALETTE — drawn from Chabot's historic brass refractors
+   and the oxidized copper of their observatory domes.
+   Change these six values to restyle the whole page.
+   ============================================================ */
+:root{
+  --paper:      #FBFAF7;
+  --paper-warm: #F3F0E9;
+  --ink:        #16211F;
+  --ink-soft:   #4A5654;
+  --verdigris:  #2E5F58;
+  --brass:      #9C7226;
+  --rule:       #DAD5CA;
+
+  --measure: 68ch;
+  --pad: clamp(1.25rem, 5vw, 3.5rem);
+}
+
+*{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Karla", ui-sans-serif, system-ui, sans-serif;
+  font-size:clamp(1rem, 0.95rem + 0.2vw, 1.075rem);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{ color:var(--verdigris); text-underline-offset:3px; text-decoration-thickness:1px; }
+a:hover{ color:var(--brass); }
+a:focus-visible{
+  outline:2px solid var(--brass);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+.wrap{ max-width:calc(var(--measure) + 12rem); margin:0 auto; padding:0 var(--pad); }
+
+/* ---------- Masthead ---------- */
+.masthead{
+  border-bottom:1px solid var(--rule);
+  position:sticky; top:0; z-index:20;
+  background:rgba(251,250,247,.94);
+  backdrop-filter:blur(8px);
+}
+.masthead .wrap{
+  display:flex; flex-wrap:wrap; gap:.5rem 1.5rem;
+  align-items:baseline; justify-content:space-between;
+  padding-top:.85rem; padding-bottom:.85rem;
+}
+.mast-name{
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  font-size:.78rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink); font-weight:500;
+}
+.mast-nav{ display:flex; gap:1.25rem; flex-wrap:wrap; }
+.mast-nav a{
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  text-decoration:none; color:var(--ink-soft);
+}
+.mast-nav a:hover{ color:var(--brass); }
+
+/* ---------- Hero ---------- */
+.hero{ padding:clamp(3.5rem,9vw,7rem) 0 clamp(2.5rem,6vw,4rem); }
+.eyebrow{
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--brass); margin:0 0 1.5rem;
+}
+.hero h1{
+  font-family:"Newsreader", Georgia, serif;
+  font-weight:400;
+  font-size:clamp(2.1rem, 1.3rem + 3.6vw, 4rem);
+  line-height:1.08;
+  letter-spacing:-0.015em;
+  margin:0 0 1.75rem;
+  max-width:22ch;
+}
+.hero h1 em{ font-style:italic; color:var(--verdigris); }
+.hero-lede{ max-width:var(--measure); font-size:1.1em; color:var(--ink-soft); margin:0 0 2rem; }
+.hero-lede strong{ color:var(--ink); font-weight:600; }
+
+.pills{ display:flex; flex-wrap:wrap; gap:.6rem; list-style:none; margin:0; padding:0; }
+.pills li a, .pills li span{
+  display:inline-block;
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  font-size:.74rem; letter-spacing:.06em;
+  padding:.5rem .9rem;
+  border:1px solid var(--rule);
+  border-radius:999px;
+  text-decoration:none;
+  color:var(--ink-soft);
+  background:var(--paper);
+}
+.pills li a:hover{ border-color:var(--brass); color:var(--brass); }
+
+/* ---------- Panels ---------- */
+.panel{
+  border-top:1px solid var(--rule);
+  padding:clamp(2.5rem,6vw,4.25rem) 0;
+  scroll-margin-top:4rem;
+}
+.panel-head{ margin:0 0 2rem; }
+.panel-label{
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--brass); display:block; margin-bottom:.6rem;
+}
+.panel h2{
+  font-family:"Newsreader", Georgia, serif;
+  font-weight:400; font-size:clamp(1.5rem,1.1rem+1.4vw,2.1rem);
+  line-height:1.2; margin:0; letter-spacing:-0.01em;
+  max-width:24ch;
+}
+.panel p{ max-width:var(--measure); }
+
+/* Entry: the museum-label unit used throughout */
+.entry{
+  border-left:2px solid var(--verdigris);
+  padding-left:clamp(1rem,2.5vw,1.75rem);
+  margin-bottom:2.5rem;
+  max-width:var(--measure);
+}
+.entry:last-child{ margin-bottom:0; }
+.entry h3{
+  font-family:"Karla", sans-serif;
+  font-size:1.05rem; font-weight:600; letter-spacing:-0.005em;
+  margin:0 0 .2rem;
+}
+.entry .meta{
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  font-size:.73rem; letter-spacing:.05em;
+  color:var(--ink-soft); margin:0 0 .7rem;
+}
+.entry p{ margin:0 0 .7rem; color:var(--ink-soft); }
+.entry p:last-child{ margin-bottom:0; }
+.entry strong{ color:var(--ink); font-weight:600; }
+
+/* ---------- Data table ---------- */
+.data{
+  width:100%; max-width:34rem;
+  border-collapse:collapse;
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  font-size:.82rem;
+  margin:0 0 1.25rem;
+}
+.data caption{
+  text-align:left;
+  font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-soft); padding-bottom:.75rem;
+}
+.data th{
+  text-align:left; font-weight:500; color:var(--ink-soft);
+  font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+  border-bottom:1px solid var(--rule); padding:.4rem 0;
+}
+.data td{ padding:.55rem 0; border-bottom:1px solid var(--rule); }
+.data td:last-child{ text-align:right; font-weight:500; }
+.data tr:last-child td{ border-bottom:none; }
+.score-5{ color:var(--verdigris); }
+
+.two-col{ display:grid; gap:clamp(1.5rem,4vw,3rem); grid-template-columns:1fr; }
+@media (min-width:820px){ .two-col{ grid-template-columns:1fr 1fr; } }
+
+.plainlist{ list-style:none; padding:0; margin:0; max-width:var(--measure); }
+.plainlist li{
+  padding:.55rem 0;
+  border-bottom:1px solid var(--rule);
+  display:flex; gap:1rem; justify-content:space-between; align-items:baseline;
+}
+.plainlist li:last-child{ border-bottom:none; }
+.plainlist .tag{
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  font-size:.72rem; color:var(--ink-soft); white-space:nowrap;
+}
+
+/* ---------- Footer ---------- */
+.foot{
+  border-top:1px solid var(--rule);
+  background:var(--paper-warm);
+  padding:clamp(2.5rem,5vw,3.5rem) 0;
+  margin-top:1rem;
+}
+.foot p{
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  font-size:.78rem; color:var(--ink-soft); margin:0 0 .5rem;
+}
+
+/* ---------- Motion ---------- */
+.reveal{ opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  .reveal{ opacity:1; transform:none; transition:none; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <span class="mast-name">Siyanshi Aggarwal</span>
+    <nav class="mast-nav" aria-label="Sections">
+      <a href="#chabot">Chabot</a>
+      <a href="#research">Research</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#writing">Writing</a>
+      <a href="#academics">Academics</a>
+      <a href="#beyond">Beyond</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Pleasanton, California &middot; Class of 2027</p>
+      <h1>On weekends I stand on a museum floor and explain the universe to <em>whoever walks up.</em></h1>
+      <p class="hero-lede">
+        I'm Siya. I started as a Galaxy Explorer volunteer at <strong>Chabot Space &amp; Science Center</strong>
+        in Oakland and I'm now a paid intern there, training new volunteers and building an exhibit of my own.
+        I study astrophysics and psychology — the physics of what's out there, and the strange machinery
+        that lets a person understand any of it.
+      </p>
+      <ul class="pills">
+        <li><a href="https://substack.com/@astrosiya" target="_blank" rel="noopener">Read my writing on Substack &rarr;</a></li>
+        <li><a href="mailto:aggrsiya8@gmail.com">aggrsiya8@gmail.com</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CHABOT ============ -->
+  <section class="panel reveal" id="chabot">
+    <div class="wrap">
+      <div class="panel-head">
+        <span class="panel-label">Where most of my time goes</span>
+        <h2>Chabot Space &amp; Science Center</h2>
+      </div>
+
+      <div class="entry">
+        <h3>Oakland Space Academy Intern &mdash; paid</h3>
+        <p class="meta">May 2026 &rarr; present</p>
+        <p>
+          I manage the museum floor: repairing exhibits, bringing new volunteers into the Galaxy Explorer
+          program, and training them to talk with visitors. I attend staff science trainings so I can explain
+          demonstrations more accurately. <strong>I'm currently designing and building my own exhibit</strong>,
+          which will go on the floor later this year.
+        </p>
+      </div>
+
+      <div class="entry">
+        <h3>Galaxy Explorer Volunteer</h3>
+        <p class="meta">June 2025 &rarr; May 2026</p>
+        <p>
+          Two years of weekends helping visitors through hands-on science exhibits and running live
+          demonstrations for audiences of every age. I learned that the hardest part of science isn't
+          the physics — it's finding the sentence that makes a stranger care.
+        </p>
+        <p>
+          I also took the initiative to build a <strong>research poster on dark matter</strong>, working with
+          other volunteers to combine what each of us knew into one analysis.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section class="panel reveal" id="research">
+    <div class="wrap">
+      <div class="panel-head">
+        <span class="panel-label">Going further than class goes</span>
+        <h2>Research &amp; academic enrichment</h2>
+      </div>
+
+      <div class="entry">
+        <h3>ATLAS Masterclass &mdash; UC Berkeley</h3>
+        <p class="meta">April 2025 &middot; particle physics</p>
+        <p>
+          Worked with real collision data from the ATLAS detector at CERN, learning how particle
+          accelerators function and how physicists pull signal out of an enormous amount of noise.
+        </p>
+      </div>
+
+      <div class="entry">
+        <h3>Solomon Research Scholar Program</h3>
+        <p class="meta">2026 &middot; independent research</p>
+        <p>Mentored research in astrophysics.</p>
+      </div>
+
+      <div class="entry">
+        <h3>Splash Program &mdash; Stanford University</h3>
+        <p class="meta">May 2025</p>
+        <p>Lectures across physics, astronomy, and adjacent fields.</p>
+      </div>
+
+      <div class="entry">
+        <h3>Astronomy: Exploring Time and Space &mdash; University of Arizona</h3>
+        <p class="meta">Online coursework</p>
+        <p>Foundational astronomy, from stellar evolution through cosmology.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEADERSHIP ============ -->
+  <section class="panel reveal" id="leadership">
+    <div class="wrap">
+      <div class="panel-head">
+        <span class="panel-label">Things I helped build</span>
+        <h2>Leadership</h2>
+      </div>
+
+      <div class="entry">
+        <h3>SEDS Aerospace Club &mdash; co-founder, Treasurer</h3>
+        <p class="meta">Aug 2024 &rarr; present &middot; Foothill High School</p>
+        <p>
+          Co-founded the club in tenth grade and ran outreach. As Treasurer I manage the budget and
+          fundraising, and I helped write our team's proposal for <strong>NASA TechRise</strong>. I handle
+          the finances for our <strong>American Rocketry Challenge</strong> entry and build the rocket
+          alongside the rest of the team.
+        </p>
+      </div>
+
+      <div class="entry">
+        <h3>Local Leaders Club &mdash; Vice President</h3>
+        <p class="meta">Aug 2023 &rarr; present</p>
+        <p>
+          Working with a representative from the Go Green Initiative, we <strong>implemented a three-bin
+          waste system across Foothill High School</strong> to bring the campus into compliance with
+          California's SB 1383 organic waste law. It's the piece of work I'm proudest of: it outlasts me,
+          and it changed something concrete about how 2,000 people behave every day.
+        </p>
+      </div>
+
+      <div class="entry">
+        <h3>Enrichment Club &mdash; founder, Co-President</h3>
+        <p class="meta">Aug 2025 &rarr; present</p>
+        <p>
+          I started this club because I kept meeting students who wanted to explore a field seriously and
+          had no idea where to begin. We build materials that teach students how to find research,
+          programs, and passion projects in whatever they actually care about.
+        </p>
+      </div>
+
+      <div class="entry">
+        <h3>U.S. National Chemistry Olympiad Club &mdash; Secretary</h3>
+        <p class="meta">Aug 2024 &rarr; present &middot; Co-President, 2026&ndash;27</p>
+        <p>
+          Managed registration for the local Olympiad exam and now create the study material our members
+          use to prepare for the national exam.
+        </p>
+      </div>
+
+      <div class="entry">
+        <h3>Peer Tutor &mdash; Foothill High School</h3>
+        <p class="meta">Aug 2023 &rarr; May 2024</p>
+        <p>30+ hours tutoring middle school students in math and science.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WRITING ============ -->
+  <section class="panel reveal" id="writing">
+    <div class="wrap">
+      <div class="panel-head">
+        <span class="panel-label">Thinking out loud, in public</span>
+        <h2>Independent science writing</h2>
+      </div>
+      <div class="entry">
+        <h3>Substack &mdash; <a href="https://substack.com/@astrosiya" target="_blank" rel="noopener">@astrosiya</a></h3>
+        <p class="meta">June 2025 &rarr; present</p>
+        <p>
+          I write about astrophysics, cosmology, particle physics, and psychology — usually about the places
+          they run into each other. Some posts are about dark matter or the structure of the early universe.
+          Others are about why human minds are built the way they are, and what that does to the science we
+          manage to produce.
+        </p>
+        <p><a href="https://substack.com/@astrosiya" target="_blank" rel="noopener">Read the archive &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACADEMICS ============ -->
+  <section class="panel reveal" id="academics">
+    <div class="wrap">
+      <div class="panel-head">
+        <span class="panel-label">The record</span>
+        <h2>Academics</h2>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <table class="data">
+            <caption>AP Examination Results</caption>
+            <thead>
+              <tr><th scope="col">Examination</th><th scope="col">Score</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Calculus BC <span style="color:var(--ink-soft)">(AB subscore 5)</span></td><td class="score-5">5</td></tr>
+              <tr><td>Chemistry</td><td class="score-5">5</td></tr>
+              <tr><td>English Language &amp; Composition</td><td class="score-5">5</td></tr>
+              <tr><td>Psychology</td><td class="score-5">5</td></tr>
+              <tr><td>Spanish Language &amp; Culture</td><td>4</td></tr>
+              <tr><td>World History: Modern</td><td>4</td></tr>
+            </tbody>
+          </table>
+
+          <table class="data">
+            <caption>Standardized Testing</caption>
+            <tbody>
+              <tr><td>ACT Composite</td><td>33</td></tr>
+              <tr><td>ACT Mathematics</td><td>35</td></tr>
+              <tr><td>ACT Science</td><td>34</td></tr>
+              <tr><td>ACT STEM</td><td>35</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .75rem;">
+            Senior Year Coursework
+          </p>
+          <ul class="plainlist">
+            <li><span>Multivariable Calculus</span><span class="tag">College</span></li>
+            <li><span>AP Physics C</span><span class="tag">AP</span></li>
+            <li><span>AP English Literature</span><span class="tag">AP</span></li>
+            <li><span>AP U.S. Government</span><span class="tag">AP</span></li>
+            <li><span>Art</span><span class="tag">&mdash;</span></li>
+          </ul>
+
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:2rem 0 .75rem;">
+            Previously
+          </p>
+          <ul class="plainlist">
+            <li><span>AP Calculus BC</span><span class="tag">Grade 11</span></li>
+            <li><span>AP Chemistry</span><span class="tag">Grade 11</span></li>
+            <li><span>AP English Language</span><span class="tag">Grade 11</span></li>
+            <li><span>AP Psychology</span><span class="tag">Grade 11</span></li>
+            <li><span>AP Spanish Language</span><span class="tag">Grade 11</span></li>
+            <li><span>AP World History</span><span class="tag">Grade 10</span></li>
+            <li><span>Honors Precalculus</span><span class="tag">Grade 10</span></li>
+            <li><span>Honors English</span><span class="tag">Grades 9&ndash;10</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEYOND ============ -->
+  <section class="panel reveal" id="beyond">
+    <div class="wrap">
+      <div class="panel-head">
+        <span class="panel-label">The rest of it</span>
+        <h2>Away from the telescope</h2>
+      </div>
+
+      <div class="entry">
+        <h3>Piano</h3>
+        <p class="meta">2018 &rarr; present &middot; Certificate of Merit &amp; Piano Guild</p>
+        <p>
+          Completed through Level 7 of both certifications, with <strong>five State Honors</strong> in
+          Certificate of Merit and <strong>three National Honors</strong> in Piano Guild. I sit the final
+          Level 10 examinations in February 2027. Eight years of the same practice loop — slow, wrong,
+          slower, right — is most of what I know about how learning actually works.
+        </p>
+      </div>
+
+      <div class="entry">
+        <h3>Knitting &amp; crochet</h3>
+        <p class="meta">Ongoing</p>
+        <p>
+          I make things with my hands. Knitting is charted, counted, and unforgiving about errors twenty
+          rows back, which makes it feel closer to physics than most people expect — and it's the one place
+          I get to design something and then hold it.
+        </p>
+      </div>
+
+      <div class="entry">
+        <h3>Varsity badminton</h3>
+        <p class="meta">2025 &rarr; present &middot; Foothill High School</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Siyanshi (Siya) Aggarwal &middot; Foothill High School &middot; Class of 2027</p>
+    <p><a href="mailto:aggrsiya8@gmail.com">aggrsiya8@gmail.com</a> &nbsp;&middot;&nbsp; <a href="https://substack.com/@astrosiya" target="_blank" rel="noopener">substack.com/@astrosiya</a></p>
+  </div>
+</footer>
+
+<script>
+// Gentle scroll reveal. Skipped entirely when reduced motion is requested.
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+</body>
+</html>
